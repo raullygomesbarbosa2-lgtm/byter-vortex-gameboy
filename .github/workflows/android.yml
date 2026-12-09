@@ -18,9 +18,9 @@ jobs:
         with:
           cmdline-tools-version: 11076708
           accept-android-sdk-licenses: true
-          packages: 'platforms;android-37'
+          packages: 'platforms;android-35'
       - name: Install NDK and CMake
-        run: sdkmanager 'ndk;28.0.13004108' 'cmake;3.22.1' 'build-tools;36.0.0'
+        run: sdkmanager 'ndk;28.0.13004108' 'cmake;3.22.1' 'build-tools;35.0.0'
       - name: Build native Android APK
         run: ./gradlew --no-daemon :app:assembleDebug
       - uses: actions/upload-artifact@v4

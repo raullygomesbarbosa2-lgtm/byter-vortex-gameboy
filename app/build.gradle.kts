@@ -21,7 +21,7 @@ android {
 
     defaultConfig {
         applicationId = "dev.neofodere.agba"
-        minSdk = 23
+        minSdk = 26
         targetSdk = 35
         versionCode = providers.gradleProperty("agbaVersionCode").map { it.toInt() }.getOrElse(1)
         versionName = providers.gradleProperty("agbaVersionName").getOrElse("1.0.0")

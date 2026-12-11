@@ -23,6 +23,11 @@ jobs:
         run: sdkmanager 'ndk;28.0.13004108' 'cmake;3.22.1' 'build-tools;35.0.0'
       - name: Build native Android APK
         run: bash ./gradlew --no-daemon :app:assembleDebug
+      - name: Verify native emulator payload
+        run: |
+          test -f app/build/outputs/apk/debug/app-debug.apk
+          unzip -l app/build/outputs/apk/debug/app-debug.apk | grep -q 'lib/arm64-v8a/libagba.so'
+          unzip -l app/build/outputs/apk/debug/app-debug.apk | grep -q 'classes.*dex'
       - uses: actions/upload-artifact@v4
         with:
           name: byter-vortex-gb-gbc-gba-debug
